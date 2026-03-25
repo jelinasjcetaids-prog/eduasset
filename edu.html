@@ -1,0 +1,1207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduAsset ERP — Student Asset Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --border: #1f2d45;
+    --accent: #00d4aa;
+    --accent2: #ff6b35;
+    --accent3: #7c63f5;
+    --text: #e8edf5;
+    --text-dim: #6b7a99;
+    --text-muted: #3d4f6e;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #3b82f6;
+    --card-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    --glow: 0 0 20px rgba(0,212,170,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    font-size: 14px;
+  }
+
+  /* ─── Sidebar ─── */
+  .sidebar {
+    width: 240px;
+    min-width: 240px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .logo {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo-mark {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+  .logo-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .nav-section {
+    padding: 16px 12px 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    margin: 2px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--text-dim);
+    transition: all 0.2s;
+    font-size: 13.5px;
+  }
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+  .nav-item.active {
+    background: rgba(0,212,170,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(0,212,170,0.2);
+  }
+  .nav-item .icon { font-size: 16px; width: 20px; text-align: center; }
+  .nav-item .badge {
+    margin-left: auto;
+    background: var(--accent2);
+    color: white;
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    padding: 1px 6px;
+    border-radius: 10px;
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .user-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--surface2);
+  }
+  .user-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent3), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: white;
+  }
+  .user-name { font-size: 13px; font-weight: 500; }
+  .user-role { font-size: 11px; color: var(--text-dim); font-family: 'DM Mono', monospace; }
+
+  /* ─── Main ─── */
+  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  .topbar {
+    display: flex; align-items: center;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    gap: 16px;
+  }
+  .page-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px; font-weight: 700;
+    flex: 1;
+  }
+  .search-box {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    width: 260px;
+  }
+  .search-box input {
+    background: none; border: none; outline: none;
+    color: var(--text); font-family: 'DM Sans', sans-serif;
+    font-size: 13px; width: 100%;
+  }
+  .search-box input::placeholder { color: var(--text-muted); }
+
+  .btn {
+    padding: 8px 16px; border-radius: 8px; border: none;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    font-weight: 500; cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .btn-primary { background: var(--accent); color: #0a0e1a; }
+  .btn-primary:hover { background: #00f0c0; box-shadow: var(--glow); }
+  .btn-ghost {
+    background: var(--surface2); color: var(--text-dim);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { color: var(--text); border-color: var(--text-muted); }
+  .btn-danger { background: rgba(239,68,68,0.15); color: var(--danger); border: 1px solid rgba(239,68,68,0.3); }
+
+  .content { flex: 1; overflow-y: auto; padding: 24px; }
+
+  /* ─── Pages ─── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── Stats Row ─── */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+  .stat-card:hover { border-color: var(--accent); box-shadow: var(--glow); transform: translateY(-1px); }
+  .stat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  }
+  .stat-card.green::before { background: var(--accent); }
+  .stat-card.orange::before { background: var(--accent2); }
+  .stat-card.purple::before { background: var(--accent3); }
+  .stat-card.blue::before { background: var(--info); }
+
+  .stat-label { font-size: 11px; color: var(--text-dim); font-family: 'DM Mono', monospace; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+  .stat-value { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; line-height: 1; }
+  .stat-value.green { color: var(--accent); }
+  .stat-value.orange { color: var(--accent2); }
+  .stat-value.purple { color: var(--accent3); }
+  .stat-value.blue { color: var(--info); }
+  .stat-change { font-size: 11px; color: var(--text-dim); margin-top: 6px; }
+  .stat-icon { position: absolute; right: 16px; top: 16px; font-size: 28px; opacity: 0.15; }
+
+  /* ─── Tables ─── */
+  .table-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .table-header {
+    display: flex; align-items: center; padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+  }
+  .table-header h3 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; flex: 1; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    padding: 10px 16px;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .badge {
+    display: inline-flex; align-items: center;
+    padding: 3px 9px; border-radius: 20px;
+    font-size: 11px; font-family: 'DM Mono', monospace;
+    font-weight: 500;
+  }
+  .badge-success { background: rgba(34,197,94,0.15); color: var(--success); border: 1px solid rgba(34,197,94,0.3); }
+  .badge-warning { background: rgba(245,158,11,0.15); color: var(--warning); border: 1px solid rgba(245,158,11,0.3); }
+  .badge-danger { background: rgba(239,68,68,0.15); color: var(--danger); border: 1px solid rgba(239,68,68,0.3); }
+  .badge-info { background: rgba(59,130,246,0.15); color: var(--info); border: 1px solid rgba(59,130,246,0.3); }
+  .badge-purple { background: rgba(124,99,245,0.15); color: var(--accent3); border: 1px solid rgba(124,99,245,0.3); }
+
+  .action-btns { display: flex; gap: 6px; }
+  .icon-btn {
+    width: 28px; height: 28px;
+    border-radius: 6px; border: 1px solid var(--border);
+    background: var(--surface2); color: var(--text-dim);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 13px; transition: all 0.2s;
+  }
+  .icon-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .icon-btn.del:hover { color: var(--danger); border-color: var(--danger); }
+
+  /* ─── Grid Layout ─── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+
+  /* ─── Asset Cards ─── */
+  .asset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+  .asset-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; transition: all 0.2s;
+    cursor: pointer;
+  }
+  .asset-card:hover { border-color: var(--accent); box-shadow: var(--glow); transform: translateY(-2px); }
+  .asset-card-icon {
+    width: 48px; height: 48px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 12px;
+  }
+  .asset-card-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .asset-card-count { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-dim); }
+  .asset-card-bar { height: 4px; border-radius: 2px; background: var(--border); margin-top: 12px; overflow: hidden; }
+  .asset-card-fill { height: 100%; border-radius: 2px; transition: width 0.5s; }
+
+  /* ─── Form Modal ─── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7); z-index: 100;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px; width: 480px;
+    max-height: 85vh; overflow-y: auto;
+    animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .modal-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 20px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 11px; font-family: 'DM Mono', monospace; letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 6px; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 10px 12px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+  .form-group select option { background: var(--surface2); }
+  .modal-footer { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+  /* ─── Charts ─── */
+  .mini-chart {
+    display: flex; align-items: flex-end; gap: 4px;
+    height: 60px; padding: 0 4px;
+  }
+  .bar {
+    flex: 1; border-radius: 4px 4px 0 0;
+    background: var(--accent); opacity: 0.6;
+    transition: opacity 0.2s;
+    min-width: 8px;
+  }
+  .bar:hover { opacity: 1; }
+
+  .donut-wrap {
+    display: flex; align-items: center; gap: 20px;
+    padding: 12px 0;
+  }
+  .donut-legend { flex: 1; }
+  .legend-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 12px; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* ─── Notification ─── */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--surface); border: 1px solid var(--accent);
+    border-radius: 10px; padding: 12px 18px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; z-index: 200;
+    transform: translateY(100px); opacity: 0;
+    transition: all 0.3s;
+    box-shadow: var(--card-shadow);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast-icon { color: var(--accent); font-size: 16px; }
+
+  /* ─── Activity Feed ─── */
+  .activity-list { padding: 4px 0; }
+  .activity-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 20px; border-bottom: 1px solid var(--border); }
+  .activity-item:last-child { border-bottom: none; }
+  .activity-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+  .activity-text { font-size: 12.5px; color: var(--text-dim); line-height: 1.5; }
+  .activity-text strong { color: var(--text); }
+  .activity-time { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--text-muted); margin-top: 2px; }
+
+  /* ─── Progress ─── */
+  .progress-bar { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; margin-top: 6px; }
+  .progress-fill { height: 100%; border-radius: 3px; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px; font-weight: 700;
+    margin-bottom: 14px; color: var(--text);
+  }
+  .text-accent { color: var(--accent); }
+  .text-dim { color: var(--text-dim); font-size: 12px; }
+
+  .filter-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .filter-chip {
+    padding: 5px 12px; border-radius: 20px;
+    border: 1px solid var(--border); background: var(--surface2);
+    color: var(--text-dim); font-size: 12px; cursor: pointer;
+    transition: all 0.2s; font-family: 'DM Mono', monospace;
+  }
+  .filter-chip.active, .filter-chip:hover {
+    border-color: var(--accent); color: var(--accent);
+    background: rgba(0,212,170,0.08);
+  }
+
+  canvas { max-width: 100%; }
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-mark">EduAsset</div>
+    <div class="logo-sub">ERP v2.0</div>
+  </div>
+
+  <div class="nav-section">Overview</div>
+  <div class="nav-item active" onclick="navigate('dashboard', this)">
+    <span class="icon">📊</span> Dashboard
+  </div>
+
+  <div class="nav-section">Assets</div>
+  <div class="nav-item" onclick="navigate('inventory', this)">
+    <span class="icon">📦</span> Asset Inventory
+    <span class="badge">248</span>
+  </div>
+  <div class="nav-item" onclick="navigate('allocation', this)">
+    <span class="icon">🎒</span> Student Allocation
+  </div>
+  <div class="nav-item" onclick="navigate('maintenance', this)">
+    <span class="icon">🔧</span> Maintenance
+    <span class="badge">5</span>
+  </div>
+
+  <div class="nav-section">Management</div>
+  <div class="nav-item" onclick="navigate('students', this)">
+    <span class="icon">👨‍🎓</span> Students
+  </div>
+  <div class="nav-item" onclick="navigate('requests', this)">
+    <span class="icon">📋</span> Requests
+    <span class="badge">3</span>
+  </div>
+  <div class="nav-item" onclick="navigate('reports', this)">
+    <span class="icon">📈</span> Reports
+  </div>
+
+  <div class="nav-section">System</div>
+  <div class="nav-item" onclick="navigate('settings', this)">
+    <span class="icon">⚙️</span> Settings
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="user-pill">
+      <div class="user-avatar">AD</div>
+      <div>
+        <div class="user-name">Admin User</div>
+        <div class="user-role">administrator</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Main -->
+<div class="main">
+  <div class="topbar">
+    <div class="page-title" id="page-title">Dashboard</div>
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" placeholder="Search assets, students…" id="global-search">
+    </div>
+    <button class="btn btn-ghost">🔔</button>
+    <button class="btn btn-primary" id="add-btn" onclick="openAddModal()">＋ Add New</button>
+  </div>
+
+  <div class="content">
+
+    <!-- ── DASHBOARD ── -->
+    <div class="page active" id="page-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card green">
+          <div class="stat-icon">📦</div>
+          <div class="stat-label">Total Assets</div>
+          <div class="stat-value green">248</div>
+          <div class="stat-change">↑ 12 added this month</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-icon">🎒</div>
+          <div class="stat-label">Allocated</div>
+          <div class="stat-value orange">183</div>
+          <div class="stat-change">73.7% utilization</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon">👨‍🎓</div>
+          <div class="stat-label">Students</div>
+          <div class="stat-value purple">412</div>
+          <div class="stat-change">↑ 28 new enrollments</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-icon">🔧</div>
+          <div class="stat-label">Under Repair</div>
+          <div class="stat-value blue">17</div>
+          <div class="stat-change">5 critical priority</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- Asset Categories -->
+        <div class="table-card">
+          <div class="table-header">
+            <h3>Asset Categories</h3>
+            <span class="text-dim">Utilization overview</span>
+          </div>
+          <div style="padding:16px;">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                  <span style="font-size:13px;">💻 Laptops & Computers</span>
+                  <span class="text-accent" style="font-family:'DM Mono',monospace;font-size:12px;">86/110</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:78%;background:var(--accent);"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                  <span style="font-size:13px;">📚 Books & References</span>
+                  <span style="color:var(--accent2);font-family:'DM Mono',monospace;font-size:12px;">42/56</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:75%;background:var(--accent2);"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                  <span style="font-size:13px;">🔬 Lab Equipment</span>
+                  <span style="color:var(--accent3);font-family:'DM Mono',monospace;font-size:12px;">29/38</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:76%;background:var(--accent3);"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                  <span style="font-size:13px;">🎨 Art Supplies</span>
+                  <span style="color:var(--info);font-family:'DM Mono',monospace;font-size:12px;">26/44</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:59%;background:var(--info);"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="table-card">
+          <div class="table-header">
+            <h3>Recent Activity</h3>
+          </div>
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-dot" style="background:var(--accent);"></div>
+              <div>
+                <div class="activity-text"><strong>Laptop #L-042</strong> allocated to Priya Sharma</div>
+                <div class="activity-time">2 min ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:var(--warning);"></div>
+              <div>
+                <div class="activity-text"><strong>Microscope #M-008</strong> sent for maintenance</div>
+                <div class="activity-time">18 min ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:var(--accent2);"></div>
+              <div>
+                <div class="activity-text"><strong>Rohan Mehta</strong> returned Camera #C-003</div>
+                <div class="activity-time">1 hr ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:var(--accent3);"></div>
+              <div>
+                <div class="activity-text"><strong>12 new books</strong> added to inventory</div>
+                <div class="activity-time">3 hr ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:var(--success);"></div>
+              <div>
+                <div class="activity-text"><strong>Projector #P-011</strong> maintenance completed</div>
+                <div class="activity-time">Yesterday</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pending Requests -->
+      <div class="table-card">
+        <div class="table-header">
+          <h3>Pending Requests</h3>
+          <span class="badge" style="background:rgba(255,107,53,0.2);color:var(--accent2);border:1px solid rgba(255,107,53,0.3);">3 pending</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Student</th><th>Asset</th><th>Category</th><th>Requested</th><th>Priority</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ananya Krishnan</td>
+              <td>Laptop — any available</td>
+              <td><span class="badge badge-info">Electronics</span></td>
+              <td>Today, 9:30am</td>
+              <td><span class="badge badge-danger">High</span></td>
+              <td><div class="action-btns"><button class="icon-btn" onclick="toast('Request approved!')">✅</button><button class="icon-btn del" onclick="toast('Request declined')">❌</button></div></td>
+            </tr>
+            <tr>
+              <td>Dev Patel</td>
+              <td>Chemistry Lab Kit #K-12</td>
+              <td><span class="badge badge-purple">Lab</span></td>
+              <td>Yesterday</td>
+              <td><span class="badge badge-warning">Medium</span></td>
+              <td><div class="action-btns"><button class="icon-btn" onclick="toast('Request approved!')">✅</button><button class="icon-btn del">❌</button></div></td>
+            </tr>
+            <tr>
+              <td>Sneha Rao</td>
+              <td>Digital Camera #C-07</td>
+              <td><span class="badge badge-info">Electronics</span></td>
+              <td>2 days ago</td>
+              <td><span class="badge badge-success">Low</span></td>
+              <td><div class="action-btns"><button class="icon-btn" onclick="toast('Request approved!')">✅</button><button class="icon-btn del">❌</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── INVENTORY ── -->
+    <div class="page" id="page-inventory">
+      <div class="asset-grid">
+        <div class="asset-card">
+          <div class="asset-card-icon" style="background:rgba(0,212,170,0.1);">💻</div>
+          <div class="asset-card-title">Laptops & Computers</div>
+          <div class="asset-card-count">86 allocated / 110 total</div>
+          <div class="asset-card-bar"><div class="asset-card-fill" style="width:78%;background:var(--accent);"></div></div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-card-icon" style="background:rgba(255,107,53,0.1);">📚</div>
+          <div class="asset-card-title">Books & References</div>
+          <div class="asset-card-count">42 allocated / 56 total</div>
+          <div class="asset-card-bar"><div class="asset-card-fill" style="width:75%;background:var(--accent2);"></div></div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-card-icon" style="background:rgba(124,99,245,0.1);">🔬</div>
+          <div class="asset-card-title">Lab Equipment</div>
+          <div class="asset-card-count">29 allocated / 38 total</div>
+          <div class="asset-card-bar"><div class="asset-card-fill" style="width:76%;background:var(--accent3);"></div></div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-card-icon" style="background:rgba(59,130,246,0.1);">📷</div>
+          <div class="asset-card-title">Cameras & AV</div>
+          <div class="asset-card-count">14 allocated / 20 total</div>
+          <div class="asset-card-bar"><div class="asset-card-fill" style="width:70%;background:var(--info);"></div></div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-card-icon" style="background:rgba(34,197,94,0.1);">🎨</div>
+          <div class="asset-card-title">Art Supplies</div>
+          <div class="asset-card-count">12 allocated / 24 total</div>
+          <div class="asset-card-bar"><div class="asset-card-fill" style="width:50%;background:var(--success);"></div></div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-card-icon" style="background:rgba(245,158,11,0.1);">🏃</div>
+          <div class="asset-card-title">Sports Equipment</div>
+          <div class="asset-card-count">0 allocated / 0 total</div>
+          <div class="asset-card-bar"><div class="asset-card-fill" style="width:0%;background:var(--warning);"></div></div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-header">
+          <h3>All Assets</h3>
+          <div class="filter-row" style="margin:0;">
+            <div class="filter-chip active" onclick="filterAssets('all',this)">All</div>
+            <div class="filter-chip" onclick="filterAssets('available',this)">Available</div>
+            <div class="filter-chip" onclick="filterAssets('allocated',this)">Allocated</div>
+            <div class="filter-chip" onclick="filterAssets('maintenance',this)">Maintenance</div>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Asset ID</th><th>Name</th><th>Category</th><th>Condition</th><th>Status</th><th>Assigned To</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="asset-table-body">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── ALLOCATION ── -->
+    <div class="page" id="page-allocation">
+      <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="stat-card green">
+          <div class="stat-label">Active Allocations</div>
+          <div class="stat-value green">183</div>
+          <div class="stat-change">Across 412 students</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-label">Overdue Returns</div>
+          <div class="stat-value orange">9</div>
+          <div class="stat-change">Past due date</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-label">Due This Week</div>
+          <div class="stat-value blue">24</div>
+          <div class="stat-change">Reminder sent</div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-header">
+          <h3>Allocation Records</h3>
+          <button class="btn btn-primary" onclick="openAllocModal()">＋ New Allocation</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Alloc ID</th><th>Student</th><th>Asset</th><th>Issue Date</th><th>Due Date</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="alloc-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── MAINTENANCE ── -->
+    <div class="page" id="page-maintenance">
+      <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);">
+        <div class="stat-card orange">
+          <div class="stat-label">Open Tickets</div>
+          <div class="stat-value orange">17</div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-label">In Progress</div>
+          <div class="stat-value blue">8</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-label">Resolved (month)</div>
+          <div class="stat-value green">23</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-label">Avg Resolution</div>
+          <div class="stat-value purple">3.2<span style="font-size:14px;"> days</span></div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-header">
+          <h3>Maintenance Tickets</h3>
+          <button class="btn btn-primary" onclick="openMaintModal()">＋ New Ticket</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Ticket ID</th><th>Asset</th><th>Issue</th><th>Priority</th><th>Status</th><th>Tech</th><th>ETA</th><th>Action</th></tr>
+          </thead>
+          <tbody id="maint-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── STUDENTS ── -->
+    <div class="page" id="page-students">
+      <div class="table-card">
+        <div class="table-header">
+          <h3>Student Registry</h3>
+          <button class="btn btn-primary" onclick="openStudentModal()">＋ Add Student</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Department</th><th>Year</th><th>Assets Held</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="student-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── REQUESTS ── -->
+    <div class="page" id="page-requests">
+      <div class="table-card">
+        <div class="table-header">
+          <h3>Asset Requests</h3>
+          <span class="badge badge-warning">3 pending approval</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Req ID</th><th>Student</th><th>Asset Requested</th><th>Date</th><th>Reason</th><th>Priority</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span style="font-family:'DM Mono',monospace;color:var(--text-dim);">#REQ-001</span></td>
+              <td>Ananya Krishnan</td>
+              <td>Laptop (any)</td>
+              <td>Today</td>
+              <td>Final year project</td>
+              <td><span class="badge badge-danger">High</span></td>
+              <td><span class="badge badge-warning">Pending</span></td>
+              <td><div class="action-btns"><button class="icon-btn" onclick="toast('✅ Request approved!')">✅</button><button class="icon-btn del">❌</button></div></td>
+            </tr>
+            <tr>
+              <td><span style="font-family:'DM Mono',monospace;color:var(--text-dim);">#REQ-002</span></td>
+              <td>Dev Patel</td>
+              <td>Chemistry Kit #K-12</td>
+              <td>Yesterday</td>
+              <td>Lab assignment</td>
+              <td><span class="badge badge-warning">Medium</span></td>
+              <td><span class="badge badge-warning">Pending</span></td>
+              <td><div class="action-btns"><button class="icon-btn" onclick="toast('✅ Request approved!')">✅</button><button class="icon-btn del">❌</button></div></td>
+            </tr>
+            <tr>
+              <td><span style="font-family:'DM Mono',monospace;color:var(--text-dim);">#REQ-003</span></td>
+              <td>Sneha Rao</td>
+              <td>Digital Camera #C-07</td>
+              <td>2 days ago</td>
+              <td>Photography club</td>
+              <td><span class="badge badge-success">Low</span></td>
+              <td><span class="badge badge-warning">Pending</span></td>
+              <td><div class="action-btns"><button class="icon-btn" onclick="toast('✅ Request approved!')">✅</button><button class="icon-btn del">❌</button></div></td>
+            </tr>
+            <tr>
+              <td><span style="font-family:'DM Mono',monospace;color:var(--text-dim);">#REQ-004</span></td>
+              <td>Karan Nair</td>
+              <td>Projector #P-04</td>
+              <td>3 days ago</td>
+              <td>Seminar presentation</td>
+              <td><span class="badge badge-success">Low</span></td>
+              <td><span class="badge badge-success">Approved</span></td>
+              <td><div class="action-btns"><button class="icon-btn">👁</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── REPORTS ── -->
+    <div class="page" id="page-reports">
+      <div class="two-col">
+        <div class="table-card">
+          <div class="table-header"><h3>Monthly Allocation Trend</h3></div>
+          <div style="padding:16px 20px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:8px;">
+              <span class="text-dim">Jan — Jun 2025</span>
+              <span class="text-accent" style="font-family:'DM Mono',monospace;font-size:12px;">+18% avg</span>
+            </div>
+            <div class="mini-chart">
+              <div class="bar" style="height:45%;"></div>
+              <div class="bar" style="height:55%;"></div>
+              <div class="bar" style="height:62%;"></div>
+              <div class="bar" style="height:70%;"></div>
+              <div class="bar" style="height:85%;"></div>
+              <div class="bar" style="height:100%;background:var(--accent);opacity:1;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:6px;">
+              <span class="text-dim">Jan</span><span class="text-dim">Feb</span><span class="text-dim">Mar</span>
+              <span class="text-dim">Apr</span><span class="text-dim">May</span><span class="text-dim">Jun</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-header"><h3>Asset Status Distribution</h3></div>
+          <div style="padding:16px 20px;">
+            <div class="donut-wrap">
+              <svg width="90" height="90" viewBox="0 0 90 90">
+                <circle cx="45" cy="45" r="35" fill="none" stroke="var(--border)" stroke-width="12"/>
+                <circle cx="45" cy="45" r="35" fill="none" stroke="var(--accent)" stroke-width="12" stroke-dasharray="138 82" stroke-dashoffset="0" transform="rotate(-90 45 45)"/>
+                <circle cx="45" cy="45" r="35" fill="none" stroke="var(--accent2)" stroke-width="12" stroke-dasharray="50 170" stroke-dashoffset="-138" transform="rotate(-90 45 45)"/>
+                <circle cx="45" cy="45" r="35" fill="none" stroke="var(--danger)" stroke-width="12" stroke-dasharray="32 188" stroke-dashoffset="-188" transform="rotate(-90 45 45)"/>
+                <text x="45" y="50" text-anchor="middle" fill="var(--text)" font-size="14" font-family="'Syne',sans-serif" font-weight="800">248</text>
+              </svg>
+              <div class="donut-legend">
+                <div class="legend-item"><div class="legend-dot" style="background:var(--accent);"></div> Allocated (74%)</div>
+                <div class="legend-item"><div class="legend-dot" style="background:var(--accent2);"></div> Available (19%)</div>
+                <div class="legend-item"><div class="legend-dot" style="background:var(--danger);"></div> Maintenance (7%)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-header">
+          <h3>Exportable Reports</h3>
+        </div>
+        <div style="padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;" onclick="toast('📊 Report exported!')">
+            <div style="font-size:24px;margin-bottom:8px;">📊</div>
+            <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:4px;">Asset Summary</div>
+            <div class="text-dim">Full inventory snapshot</div>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;" onclick="toast('📤 Report exported!')">
+            <div style="font-size:24px;margin-bottom:8px;">📤</div>
+            <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:4px;">Allocation History</div>
+            <div class="text-dim">All time records</div>
+          </div>
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;" onclick="toast('🔧 Report exported!')">
+            <div style="font-size:24px;margin-bottom:8px;">🔧</div>
+            <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:4px;">Maintenance Log</div>
+            <div class="text-dim">Tickets & resolutions</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS ── -->
+    <div class="page" id="page-settings">
+      <div class="two-col">
+        <div class="table-card">
+          <div class="table-header"><h3>System Preferences</h3></div>
+          <div style="padding:20px;display:flex;flex-direction:column;gap:16px;">
+            <div class="form-group"><label>Institution Name</label><input type="text" value="Delhi Public College"></div>
+            <div class="form-group"><label>Academic Year</label><input type="text" value="2025-2026"></div>
+            <div class="form-group"><label>Default Due Days</label><input type="number" value="30"></div>
+            <div class="form-group"><label>Email Notifications</label>
+              <select><option>Enabled</option><option>Disabled</option></select>
+            </div>
+            <button class="btn btn-primary" onclick="toast('✅ Settings saved!')">Save Changes</button>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="table-header"><h3>Category Management</h3></div>
+          <div style="padding:20px;">
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+              <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--surface2);border-radius:8px;">
+                <span>💻</span><span style="flex:1;">Laptops & Computers</span><button class="icon-btn del">🗑</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--surface2);border-radius:8px;">
+                <span>📚</span><span style="flex:1;">Books & References</span><button class="icon-btn del">🗑</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--surface2);border-radius:8px;">
+                <span>🔬</span><span style="flex:1;">Lab Equipment</span><button class="icon-btn del">🗑</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <input type="text" placeholder="New category name" style="flex:1;padding:8px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);outline:none;">
+              <button class="btn btn-primary" onclick="toast('✅ Category added!')">Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ── MODALS ── -->
+
+<!-- Add Asset Modal -->
+<div class="modal-overlay" id="modal-asset">
+  <div class="modal">
+    <div class="modal-title">➕ Add New Asset</div>
+    <div class="form-row">
+      <div class="form-group"><label>Asset ID</label><input type="text" placeholder="e.g. L-112"></div>
+      <div class="form-group"><label>Asset Name</label><input type="text" placeholder="e.g. Dell Latitude"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Category</label>
+        <select><option>Laptops & Computers</option><option>Books & References</option><option>Lab Equipment</option><option>Cameras & AV</option><option>Art Supplies</option><option>Sports Equipment</option></select>
+      </div>
+      <div class="form-group"><label>Condition</label>
+        <select><option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Purchase Date</label><input type="date"></div>
+      <div class="form-group"><label>Value (₹)</label><input type="number" placeholder="e.g. 45000"></div>
+    </div>
+    <div class="form-group"><label>Notes</label><textarea rows="2" placeholder="Any additional notes…"></textarea></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-asset')">Cancel</button>
+      <button class="btn btn-primary" onclick="addAsset()">Add Asset</button>
+    </div>
+  </div>
+</div>
+
+<!-- Allocation Modal -->
+<div class="modal-overlay" id="modal-alloc">
+  <div class="modal">
+    <div class="modal-title">🎒 New Allocation</div>
+    <div class="form-group"><label>Student</label>
+      <select><option>Ananya Krishnan (CS-2022-042)</option><option>Dev Patel (ME-2023-018)</option><option>Sneha Rao (EC-2021-097)</option><option>Karan Nair (CS-2022-065)</option></select>
+    </div>
+    <div class="form-group"><label>Asset</label>
+      <select><option>Laptop #L-098 (Available)</option><option>Laptop #L-103 (Available)</option><option>Camera #C-08 (Available)</option><option>Chemistry Kit #K-15 (Available)</option></select>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Issue Date</label><input type="date"></div>
+      <div class="form-group"><label>Due Date</label><input type="date"></div>
+    </div>
+    <div class="form-group"><label>Purpose</label><input type="text" placeholder="Reason for allocation"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-alloc')">Cancel</button>
+      <button class="btn btn-primary" onclick="addAlloc()">Allocate</button>
+    </div>
+  </div>
+</div>
+
+<!-- Maintenance Modal -->
+<div class="modal-overlay" id="modal-maint">
+  <div class="modal">
+    <div class="modal-title">🔧 New Maintenance Ticket</div>
+    <div class="form-group"><label>Asset</label>
+      <select><option>Laptop #L-042</option><option>Microscope #M-008</option><option>Projector #P-011</option><option>Camera #C-03</option></select>
+    </div>
+    <div class="form-group"><label>Issue Description</label><textarea rows="3" placeholder="Describe the issue…"></textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label>Priority</label>
+        <select><option>High</option><option>Medium</option><option>Low</option></select>
+      </div>
+      <div class="form-group"><label>Assigned Technician</label><input type="text" placeholder="Technician name"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-maint')">Cancel</button>
+      <button class="btn btn-primary" onclick="addMaint()">Create Ticket</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Student Modal -->
+<div class="modal-overlay" id="modal-student">
+  <div class="modal">
+    <div class="modal-title">👨‍🎓 Add Student</div>
+    <div class="form-row">
+      <div class="form-group"><label>Student ID</label><input type="text" placeholder="e.g. CS-2024-120"></div>
+      <div class="form-group"><label>Full Name</label><input type="text" placeholder="Full name"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Department</label>
+        <select><option>Computer Science</option><option>Mechanical Engg.</option><option>Electronics</option><option>Civil Engg.</option><option>Arts</option></select>
+      </div>
+      <div class="form-group"><label>Year</label>
+        <select><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select>
+      </div>
+    </div>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="student@college.edu"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('modal-student')">Cancel</button>
+      <button class="btn btn-primary" onclick="addStudent()">Add Student</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <span id="toast-msg">Action completed successfully!</span>
+</div>
+
+<script>
+// ─── Data ───
+const assets = [
+  { id:'L-042', name:'Dell Latitude 5420', cat:'Laptops', cond:'Good', status:'allocated', student:'Priya Sharma' },
+  { id:'L-098', name:'HP ProBook 450', cat:'Laptops', cond:'Excellent', status:'available', student:'' },
+  { id:'L-103', name:'Lenovo ThinkPad', cat:'Laptops', cond:'Good', status:'available', student:'' },
+  { id:'M-008', name:'Compound Microscope', cat:'Lab', cond:'Fair', status:'maintenance', student:'' },
+  { id:'C-003', name:'Canon EOS Camera', cat:'AV', cond:'Good', status:'available', student:'' },
+  { id:'P-011', name:'Epson Projector', cat:'AV', cond:'Excellent', status:'allocated', student:'Hall B' },
+  { id:'B-024', name:'Data Structures Knuth', cat:'Books', cond:'Good', status:'allocated', student:'Rohan Mehta' },
+  { id:'K-012', name:'Chemistry Lab Kit', cat:'Lab', cond:'Good', status:'available', student:'' },
+];
+
+const allocations = [
+  { id:'ALO-001', student:'Priya Sharma', asset:'Laptop #L-042', issued:'01 Jun 2025', due:'30 Jun 2025', status:'active' },
+  { id:'ALO-002', student:'Rohan Mehta', asset:'Book #B-024', issued:'15 May 2025', due:'15 Jun 2025', status:'overdue' },
+  { id:'ALO-003', student:'Karan Nair', asset:'Projector #P-011', issued:'20 Jun 2025', due:'25 Jun 2025', status:'active' },
+  { id:'ALO-004', student:'Meera Iyer', asset:'Camera #C-009', issued:'10 Jun 2025', due:'10 Jul 2025', status:'active' },
+];
+
+const maintenance = [
+  { id:'TKT-001', asset:'Microscope #M-008', issue:'Lens cracked', priority:'High', status:'in-progress', tech:'Ravi Kumar', eta:'28 Jun' },
+  { id:'TKT-002', asset:'Laptop #L-063', issue:'Battery failure', priority:'Medium', status:'open', tech:'Suresh P.', eta:'30 Jun' },
+  { id:'TKT-003', asset:'Projector #P-004', issue:'Bulb replacement', priority:'Low', status:'resolved', tech:'Ravi Kumar', eta:'Done' },
+  { id:'TKT-004', asset:'Camera #C-011', issue:'Shutter fault', priority:'High', status:'in-progress', tech:'Suresh P.', eta:'29 Jun' },
+];
+
+const students = [
+  { id:'CS-2022-042', name:'Ananya Krishnan', dept:'Computer Science', year:'3rd Year', assets:0, status:'active' },
+  { id:'ME-2023-018', name:'Dev Patel', dept:'Mechanical Engg.', year:'2nd Year', assets:1, status:'active' },
+  { id:'EC-2021-097', name:'Sneha Rao', dept:'Electronics', year:'4th Year', assets:2, status:'active' },
+  { id:'CS-2022-065', name:'Karan Nair', dept:'Computer Science', year:'3rd Year', assets:1, status:'active' },
+  { id:'CS-2021-011', name:'Priya Sharma', dept:'Computer Science', year:'4th Year', assets:1, status:'active' },
+  { id:'ME-2022-034', name:'Rohan Mehta', dept:'Mechanical Engg.', year:'3rd Year', assets:1, status:'suspended' },
+];
+
+// ─── Navigation ───
+function navigate(page, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  el.classList.add('active');
+  const titles = {dashboard:'Dashboard',inventory:'Asset Inventory',allocation:'Student Allocation',
+    maintenance:'Maintenance',students:'Students',requests:'Requests',reports:'Reports',settings:'Settings'};
+  document.getElementById('page-title').textContent = titles[page];
+  if(page==='inventory') renderAssets('all');
+  if(page==='allocation') renderAlloc();
+  if(page==='maintenance') renderMaint();
+  if(page==='students') renderStudents();
+}
+
+// ─── Render Assets ───
+function statusBadge(s) {
+  if(s==='available') return '<span class="badge badge-success">Available</span>';
+  if(s==='allocated') return '<span class="badge badge-info">Allocated</span>';
+  if(s==='maintenance') return '<span class="badge badge-warning">Maintenance</span>';
+  return '<span class="badge badge-danger">'+s+'</span>';
+}
+
+function renderAssets(filter) {
+  const body = document.getElementById('asset-table-body');
+  let data = filter==='all' ? assets : assets.filter(a=>a.status===filter);
+  body.innerHTML = data.map(a => `
+    <tr>
+      <td><span style="font-family:'DM Mono',monospace;color:var(--accent);">${a.id}</span></td>
+      <td>${a.name}</td>
+      <td>${a.cat}</td>
+      <td>${a.cond}</td>
+      <td>${statusBadge(a.status)}</td>
+      <td>${a.student || '<span class="text-dim">—</span>'}</td>
+      <td><div class="action-btns">
+        <button class="icon-btn" title="View">👁</button>
+        <button class="icon-btn" title="Edit">✏️</button>
+        <button class="icon-btn del" title="Delete" onclick="toast('Asset removed')">🗑</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function filterAssets(f, el) {
+  document.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderAssets(f);
+}
+
+function renderAlloc() {
+  const body = document.getElementById('alloc-table-body');
+  body.innerHTML = allocations.map(a=>`
+    <tr>
+      <td><span style="font-family:'DM Mono',monospace;color:var(--accent);">${a.id}</span></td>
+      <td>${a.student}</td><td>${a.asset}</td>
+      <td>${a.issued}</td><td>${a.due}</td>
+      <td>${a.status==='active'?'<span class="badge badge-success">Active</span>':'<span class="badge badge-danger">Overdue</span>'}</td>
+      <td><div class="action-btns"><button class="icon-btn" onclick="toast('Asset returned!')">↩</button><button class="icon-btn del">🗑</button></div></td>
+    </tr>`).join('');
+}
+
+function renderMaint() {
+  const body = document.getElementById('maint-table-body');
+  body.innerHTML = maintenance.map(m=>{
+    const pr = m.priority==='High'?'badge-danger':m.priority==='Medium'?'badge-warning':'badge-success';
+    const st = m.status==='open'?'badge-warning':m.status==='in-progress'?'badge-info':'badge-success';
+    return `<tr>
+      <td><span style="font-family:'DM Mono',monospace;color:var(--accent2);">${m.id}</span></td>
+      <td>${m.asset}</td><td>${m.issue}</td>
+      <td><span class="badge ${pr}">${m.priority}</span></td>
+      <td><span class="badge ${st}">${m.status}</span></td>
+      <td>${m.tech}</td><td>${m.eta}</td>
+      <td><div class="action-btns"><button class="icon-btn" onclick="toast('Status updated!')">✔</button></div></td>
+    </tr>`;}).join('');
+}
+
+function renderStudents() {
+  const body = document.getElementById('student-table-body');
+  body.innerHTML = students.map(s=>`
+    <tr>
+      <td><span style="font-family:'DM Mono',monospace;color:var(--accent);">${s.id}</span></td>
+      <td>${s.name}</td><td>${s.dept}</td><td>${s.year}</td>
+      <td><span style="font-family:'DM Mono',monospace;">${s.assets}</span></td>
+      <td>${s.status==='active'?'<span class="badge badge-success">Active</span>':'<span class="badge badge-danger">Suspended</span>'}</td>
+      <td><div class="action-btns">
+        <button class="icon-btn">👁</button>
+        <button class="icon-btn">✏️</button>
+        <button class="icon-btn del" onclick="toast('Student removed')">🗑</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+// ─── Modals ───
+function openAddModal() { document.getElementById('modal-asset').classList.add('open'); }
+function openAllocModal() { document.getElementById('modal-alloc').classList.add('open'); }
+function openMaintModal() { document.getElementById('modal-maint').classList.add('open'); }
+function openStudentModal() { document.getElementById('modal-student').classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if(e.target===m) m.classList.remove('open'); });
+});
+
+function addAsset() { closeModal('modal-asset'); toast('✅ Asset added to inventory!'); }
+function addAlloc() { closeModal('modal-alloc'); toast('✅ Asset allocated successfully!'); }
+function addMaint() { closeModal('modal-maint'); toast('🔧 Maintenance ticket created!'); }
+function addStudent() { closeModal('modal-student'); toast('✅ Student added to registry!'); }
+
+// ─── Toast ───
+function toast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ─── Init ───
+renderAssets('all');
+</script>
+</body>
+</html>
